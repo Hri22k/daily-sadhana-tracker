@@ -1,0 +1,505 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #171c3a;
+    --night-deep: #0f1329;
+    --indigo: #2b3268;
+    --marigold: #e8971e;
+    --marigold-light: #f7c463;
+    --maroon: #8c3a3a;
+    --ivory: #f3ead9;
+    --ivory-dim: #cfc4ac;
+    --gold: #d4af5a;
+    --thread: #4a3a24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -10%, var(--indigo) 0%, var(--night) 45%, var(--night-deep) 100%);
+    font-family: 'Karla', sans-serif;
+    color: var(--ivory);
+    padding: 36px 16px 70px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+
+  .hero { text-align: center; margin-bottom: 6px; }
+  .hero .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--marigold-light);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 6vw, 46px);
+    margin: 0 0 6px;
+    color: var(--ivory);
+    letter-spacing: 0.01em;
+  }
+  .hero p { color: var(--ivory-dim); font-size: 14px; margin: 0; }
+
+  .streak-row {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 22px 0 8px;
+    flex-wrap: wrap;
+  }
+  .streak-stat { text-align: center; }
+  .streak-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--marigold-light);
+    display: block;
+    line-height: 1;
+  }
+  .streak-stat .lbl {
+    font-size: 11px;
+    color: var(--ivory-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Mala ring */
+  .mala-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 28px 0 12px;
+  }
+  .mala-wrap {
+    position: relative;
+    width: min(320px, 82vw);
+    height: min(320px, 82vw);
+    cursor: pointer;
+  }
+  .mala-wrap svg { width: 100%; height: 100%; display: block; }
+  .bead {
+    transition: fill 0.25s ease, r 0.2s ease;
+  }
+  .center-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+  }
+  .center-text .count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--marigold-light);
+    line-height: 1;
+    display: block;
+  }
+  .center-text .of {
+    font-size: 12px;
+    color: var(--ivory-dim);
+    letter-spacing: 0.08em;
+  }
+  .tap-hint {
+    font-size: 12px;
+    color: var(--ivory-dim);
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .mala-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mala-controls label {
+    font-size: 12px;
+    color: var(--ivory-dim);
+  }
+  .mala-controls select, .mala-controls input[type=text] {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,175,90,0.4);
+    color: var(--ivory);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'Karla', sans-serif;
+    font-size: 13px;
+  }
+  .mala-controls button {
+    border: 1px solid rgba(212,175,90,0.4);
+    background: transparent;
+    color: var(--ivory-dim);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Karla', sans-serif;
+  }
+  .mala-controls button:hover { color: var(--marigold-light); border-color: var(--marigold); }
+
+  .mantra-input {
+    display: block;
+    margin: 4px auto 0;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ivory);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(212,175,90,0.35);
+    padding: 4px 8px 6px;
+    width: min(320px, 82vw);
+  }
+  .mantra-input::placeholder { color: var(--ivory-dim); font-style: italic; }
+  .mantra-input:focus { outline: none; border-bottom-color: var(--marigold); }
+
+  /* Checklist */
+  .checklist {
+    margin-top: 40px;
+    border-top: 1px solid rgba(212,175,90,0.25);
+    padding-top: 22px;
+  }
+  .checklist h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--marigold-light);
+    margin: 0 0 14px;
+    text-align: center;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 6px;
+    border-bottom: 1px dashed rgba(212,175,90,0.2);
+  }
+  .item:last-of-type { border-bottom: none; }
+  .checkbox {
+    width: 22px; height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(212,175,90,0.5);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--marigold-light);
+    font-size: 12px;
+    transition: all 0.15s ease;
+  }
+  .checkbox.done { background: var(--marigold); border-color: var(--marigold); color: var(--night-deep); }
+  .item-label {
+    flex: 1;
+    font-size: 14.5px;
+    color: var(--ivory);
+  }
+  .item-label.done-text { color: var(--ivory-dim); text-decoration: line-through; }
+  .remove-x {
+    background: none; border: none; color: var(--ivory-dim);
+    cursor: pointer; font-size: 15px; opacity: 0.6;
+  }
+  .remove-x:hover { opacity: 1; color: var(--maroon); }
+
+  .add-row {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .add-row input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,90,0.35);
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: var(--ivory);
+    font-family: 'Karla', sans-serif;
+    font-size: 13.5px;
+  }
+  .add-row input::placeholder { color: var(--ivory-dim); }
+  .add-row button {
+    border: none;
+    background: var(--marigold);
+    color: var(--night-deep);
+    border-radius: 6px;
+    padding: 0 16px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Karla', sans-serif;
+  }
+
+  .footnote {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ivory-dim);
+    margin-top: 26px;
+    opacity: 0.75;
+  }
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow" id="todayDate">—</span>
+    <h1>Daily Sadhana</h1>
+    <p>One bead, one breath, one name at a time.</p>
+  </div>
+
+  <div class="streak-row">
+    <div class="streak-stat">
+      <span class="num" id="streakNum">0</span>
+      <span class="lbl">Day streak</span>
+    </div>
+    <div class="streak-stat">
+      <span class="num" id="roundsToday">0</span>
+      <span class="lbl">Rounds today</span>
+    </div>
+  </div>
+
+  <div class="mala-section">
+    <div class="mala-wrap" id="malaWrap">
+      <svg id="malaSvg" viewBox="0 0 320 320"></svg>
+      <div class="center-text">
+        <span class="count" id="beadCount">0</span>
+        <span class="of" id="beadOf">of 108</span>
+      </div>
+    </div>
+    <div class="tap-hint">Tap the ring to count a bead</div>
+    <div class="mala-controls">
+      <label for="targetSelect">Beads per round</label>
+      <select id="targetSelect">
+        <option value="27">27</option>
+        <option value="54">54</option>
+        <option value="108" selected>108</option>
+        <option value="1008">1008</option>
+      </select>
+      <button id="resetBtn">Reset round</button>
+    </div>
+    <input type="text" class="mantra-input" id="mantraInput" placeholder="Type your mantra or japa here…" />
+  </div>
+
+  <div class="checklist">
+    <h2>Rest of the Sadhana</h2>
+    <div id="checklistItems"></div>
+    <div class="add-row">
+      <input id="newItemInput" placeholder="Add a practice — e.g. Reading, Seva, Meditation…" />
+      <button id="addItemBtn">Add</button>
+    </div>
+  </div>
+
+  <div class="footnote">Your practice log saves automatically, day by day.</div>
+  <div class="footnote">This is a personal tracker — kept private, not for sharing.</div>
+</div>
+
+<script>
+const DEFAULT_CHECKLIST = [
+  "Woke before sunrise",
+  "Lit the lamp / incense",
+  "Seated meditation",
+  "Read scripture or teachings",
+  "Evening chanting"
+];
+
+function localDateKey(d) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+let today = localDateKey(new Date());
+let config = { checklistTemplate: DEFAULT_CHECKLIST.slice(), mantra: "", target: 108 };
+let log = { beadCount: 0, roundsCompleted: 0, checklist: {} };
+let streak = 0;
+
+function fmtDateDisplay(d) {
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+async function loadAll() {
+  document.getElementById('todayDate').textContent = fmtDateDisplay(today);
+
+  try {
+    const cfgRes = await window.storage.get('sadhana-config');
+    if (cfgRes && cfgRes.value) config = Object.assign(config, JSON.parse(cfgRes.value));
+  } catch(e) {}
+
+  try {
+    const logRes = await window.storage.get('sadhana-log:' + today);
+    if (logRes && logRes.value) {
+      log = JSON.parse(logRes.value);
+    } else {
+      log = { beadCount: 0, roundsCompleted: 0, checklist: {} };
+    }
+  } catch(e) {
+    log = { beadCount: 0, roundsCompleted: 0, checklist: {} };
+  }
+
+  // ensure checklist has entries for every template item
+  config.checklistTemplate.forEach(item => {
+    if (!(item in log.checklist)) log.checklist[item] = false;
+  });
+
+  document.getElementById('targetSelect').value = String(config.target || 108);
+  document.getElementById('mantraInput').value = config.mantra || '';
+
+  await computeStreak();
+  render();
+}
+
+async function computeStreak() {
+  let count = 0;
+  let d = new Date(today + 'T00:00:00');
+  while (true) {
+    const key = localDateKey(d);
+    try {
+      const res = await window.storage.get('sadhana-log:' + key);
+      if (res && res.value) {
+        const dayLog = JSON.parse(res.value);
+        const anyChecklist = Object.values(dayLog.checklist || {}).some(v => v);
+        const anyRounds = (dayLog.roundsCompleted || 0) > 0 || (dayLog.beadCount || 0) > 0;
+        if (anyChecklist || anyRounds) {
+          count += 1;
+          d.setDate(d.getDate() - 1);
+          continue;
+        }
+      }
+    } catch(e) {}
+    break;
+  }
+  streak = count;
+}
+
+async function saveConfig() {
+  try { await window.storage.set('sadhana-config', JSON.stringify(config)); } catch(e) {}
+}
+async function saveLog() {
+  try { await window.storage.set('sadhana-log:' + today, JSON.stringify(log)); } catch(e) {}
+  await computeStreak();
+  render();
+}
+
+function tapBead() {
+  const target = config.target;
+  log.beadCount += 1;
+  if (log.beadCount >= target) {
+    log.beadCount = 0;
+    log.roundsCompleted += 1;
+  }
+  saveLog();
+}
+
+function resetRound() {
+  log.beadCount = 0;
+  saveLog();
+}
+
+function toggleChecklist(item) {
+  log.checklist[item] = !log.checklist[item];
+  saveLog();
+}
+
+function removeChecklistItem(item) {
+  config.checklistTemplate = config.checklistTemplate.filter(i => i !== item);
+  delete log.checklist[item];
+  saveConfig();
+  saveLog();
+}
+
+function addChecklistItem(text) {
+  if (!text.trim()) return;
+  if (config.checklistTemplate.includes(text)) return;
+  config.checklistTemplate.push(text);
+  log.checklist[text] = false;
+  saveConfig();
+  saveLog();
+}
+
+function drawMala() {
+  const svg = document.getElementById('malaSvg');
+  const target = config.target;
+  const displayBeads = Math.min(target, 108); // cap visual beads for large targets
+  const cx = 160, cy = 160, r = 130;
+  const filled = target <= 108 ? log.beadCount : Math.round((log.beadCount / target) * displayBeads);
+  let html = '';
+  for (let i = 0; i < displayBeads; i++) {
+    const angle = (i / displayBeads) * Math.PI * 2 - Math.PI/2;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    const isFilled = i < filled;
+    const isGuru = i === 0;
+    const radius = isGuru ? 9 : 6.5;
+    const fill = isGuru ? 'var(--maroon)' : (isFilled ? 'var(--marigold)' : 'rgba(212,175,90,0.22)');
+    html += `<circle class="bead" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius}" fill="${fill}" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>`;
+  }
+  svg.innerHTML = html;
+  document.getElementById('beadCount').textContent = log.beadCount;
+  document.getElementById('beadOf').textContent = 'of ' + target;
+}
+
+function render() {
+  document.getElementById('streakNum').textContent = streak;
+  document.getElementById('roundsToday').textContent = log.roundsCompleted;
+  drawMala();
+
+  const container = document.getElementById('checklistItems');
+  container.innerHTML = '';
+  config.checklistTemplate.forEach(item => {
+    const done = !!log.checklist[item];
+    const row = document.createElement('div');
+    row.className = 'item';
+    const box = document.createElement('button');
+    box.className = 'checkbox' + (done ? ' done' : '');
+    box.textContent = done ? '✓' : '';
+    box.onclick = () => toggleChecklist(item);
+    row.appendChild(box);
+    const label = document.createElement('div');
+    label.className = 'item-label' + (done ? ' done-text' : '');
+    label.textContent = item;
+    row.appendChild(label);
+    const rm = document.createElement('button');
+    rm.className = 'remove-x';
+    rm.textContent = '✕';
+    rm.onclick = () => removeChecklistItem(item);
+    row.appendChild(rm);
+    container.appendChild(row);
+  });
+}
+
+document.getElementById('malaWrap').addEventListener('click', tapBead);
+document.getElementById('resetBtn').addEventListener('click', resetRound);
+document.getElementById('targetSelect').addEventListener('change', (e) => {
+  config.target = parseInt(e.target.value, 10);
+  log.beadCount = 0;
+  saveConfig();
+  saveLog();
+});
+let mantraSaveTimer = null;
+document.getElementById('mantraInput').addEventListener('input', (e) => {
+  config.mantra = e.target.value;
+  clearTimeout(mantraSaveTimer);
+  mantraSaveTimer = setTimeout(saveConfig, 500);
+});
+document.getElementById('mantraInput').addEventListener('blur', () => {
+  clearTimeout(mantraSaveTimer);
+  saveConfig();
+});
+document.getElementById('addItemBtn').addEventListener('click', () => {
+  const input = document.getElementById('newItemInput');
+  addChecklistItem(input.value);
+  input.value = '';
+});
+document.getElementById('newItemInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    addChecklistItem(e.target.value);
+    e.target.value = '';
+  }
+});
+
+loadAll();
+</script>
